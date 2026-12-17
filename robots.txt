@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Замените адрес ниже на адрес вашего хостинга
+Sitemap: https://your-domain.example/sitemap.xml
