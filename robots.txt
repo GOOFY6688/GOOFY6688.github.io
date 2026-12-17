@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Замените адрес ниже на адрес вашего хостинга
-Sitemap: https://your-domain.example/sitemap.xml
+Sitemap: https://goofy6688.github.io/sitemap.xml
