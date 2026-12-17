@@ -1,0 +1,30 @@
+name: publish-site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch site package
+        run: |
+          curl -fsSL -o /tmp/pkg.tgz "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FCghbS6VTogjXPxnU3QcMrC7nJc"
+          mkdir -p /tmp/pkg && tar -xzf /tmp/pkg.tgz -C /tmp/pkg
+          ls -l /tmp/pkg/site-package
+          cp /tmp/pkg/site-package/index.html ./index.html
+          cp /tmp/pkg/site-package/robots.txt ./robots.txt
+          cp /tmp/pkg/site-package/sitemap.xml ./sitemap.xml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html robots.txt sitemap.xml
+          git commit -m "Publish site" || echo "no changes"
+          git push
